@@ -58,6 +58,10 @@ def main():
                     print("No price returned, reason:", flight)
                     time.sleep(1.5)
                     continue
+                
+                airlines = []
+                for leg in flight['flights']:
+                    airlines.append(leg['airline'])
 
                 # Insert into Supabase
                 supabase.table("flight_price_raw").insert({
@@ -68,7 +72,9 @@ def main():
                     "return_date": ret.isoformat(),
                     "price": price,
                     "raw_json": flight,
-                    "offset": offset
+                    "offset": offset,
+                    "airline": ','.join(airlines),
+                    "num_stops": len(flight['flights'])
                 }).execute()
 
                 print(f"Inserted price {price} for {dest} on {dep}")
