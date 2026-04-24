@@ -1,13 +1,15 @@
 import requests
 import time
 from datetime import date, timedelta
-from supabase import create_client
+from dotenv import load_dotenv
+load_dotenv()
+
 import os
+from supabase import create_client
 
 # load env
 RAPIDAPI_KEY = os.getenv("RAPIDAPI_KEY")
 supabase = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
-
 print("RAPIDAPI_KEY:", RAPIDAPI_KEY[:6], "...loaded")
 print("SUPABASE_URL:", os.getenv("SUPABASE_URL"))
 print("SUPABASE_KEY:", "loaded" if os.getenv("SUPABASE_KEY") else "missing")
