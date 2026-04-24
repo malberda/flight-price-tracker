@@ -2,8 +2,8 @@ name: Daily Flight Price Ingestion
 
 on:
   schedule:
-    - cron: "0 14 * * *"   # Runs daily at 14:00 UTC (8 AM MT)
-  workflow_dispatch:        # Allows manual runs
+    - cron: "0 14 * * *"
+  workflow_dispatch:
 
 jobs:
   ingest:
@@ -12,6 +12,9 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+
+      - name: Debug: list files
+        run: ls -R .
 
       - name: Set up Python
         uses: actions/setup-python@v5
