@@ -44,6 +44,7 @@ def main():
             ret = dep + timedelta(days=TRIP_LENGTH)
 
             data = fetch_price(ORIGIN, dest, dep.isoformat(), ret.isoformat())
+            print(data)
             for flight in data["data"]["itineraries"]['topFlights']:
                 print(flight)
                 print("\n\n\n")
