@@ -1,6 +1,6 @@
 import requests
 import time
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -15,9 +15,19 @@ print("SUPABASE_URL:", os.getenv("SUPABASE_URL"))
 print("SUPABASE_KEY:", "loaded" if os.getenv("SUPABASE_KEY") else "missing")
 
 ORIGIN = "BOI"
+FLIGHTLIMIT = 2
 DESTINATIONS = ["NRT", "FRA", "SGN"]
 TRIP_LENGTH = 14
-OFFSETS = [30, 60, 90, 120]
+day_index = (datetime.utcnow().toordinal() % 4)
+
+if day_index == 0:
+    OFFSETS = [30, 90]
+elif day_index == 1:
+    OFFSETS = [60, 120]
+elif day_index == 2:
+    OFFSETS = [90]
+else:
+    OFFSETS = [120]
 
 def fetch_price(origin, dest, dep_date, ret_date):
     url = "https://google-flights2.p.rapidapi.com/api/v1/searchFlights"
@@ -39,6 +49,7 @@ def fetch_price(origin, dest, dep_date, ret_date):
 
 def main():
     today = date.today()
+    totalCalls = 0
 
     for dest in DESTINATIONS:
         for offset in OFFSETS:
@@ -46,8 +57,14 @@ def main():
             ret = dep + timedelta(days=TRIP_LENGTH)
 
             data = fetch_price(ORIGIN, dest, dep.isoformat(), ret.isoformat())
+            totalCalls += 1
             print(data)
+            index = 0
             for flight in data["data"]["itineraries"]['topFlights']:
+                if index > FLIGHTLIMIT:
+                    continue
+                else:
+                    index += 1
                 print(flight)
                 print("\n\n\n")
 
@@ -78,6 +95,7 @@ def main():
                 }).execute()
 
                 print(f"Inserted price {price} for {dest} on {dep}")
+                print("TOTAL CALLS IS ", totalCalls)
 
                 # Sleep AFTER every request
                 time.sleep(0.1)
