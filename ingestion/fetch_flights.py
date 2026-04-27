@@ -1,6 +1,6 @@
 import requests
 import time
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta, datetime, timezone
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -14,11 +14,12 @@ print("RAPIDAPI_KEY:", RAPIDAPI_KEY[:6], "...loaded")
 print("SUPABASE_URL:", os.getenv("SUPABASE_URL"))
 print("SUPABASE_KEY:", "loaded" if os.getenv("SUPABASE_KEY") else "missing")
 
+
 ORIGIN = "BOI"
 FLIGHTLIMIT = 2
 DESTINATIONS = ["NRT", "FRA", "SGN"]
 TRIP_LENGTH = 14
-day_index = (datetime.utcnow().toordinal() % 4)
+day_index = datetime.now(timezone.utc).toordinal() % 4
 
 if day_index == 0:
     OFFSETS = [30, 90]
@@ -44,7 +45,10 @@ def fetch_price(origin, dest, dep_date, ret_date):
         "search_type": "best",
         
     }
-    headers = {"X-RapidAPI-Key": RAPIDAPI_KEY}
+    headers = {
+        "X-RapidAPI-Key": RAPIDAPI_KEY,
+        "X-RapidAPI-Host": "hostel-world-api.p.rapidapi.com"
+    }
     return requests.get(url, params=params, headers=headers).json()
 
 def main():
