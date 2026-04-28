@@ -47,7 +47,7 @@ def fetch_price(origin, dest, dep_date, ret_date):
     }
     headers = {
         "X-RapidAPI-Key": RAPIDAPI_KEY,
-        "X-RapidAPI-Host": "hostel-world-api.p.rapidapi.com"
+        "X-RapidAPI-Host": "google-flights2.p.rapidapi.com"
     }
     return requests.get(url, params=params, headers=headers).json()
 
